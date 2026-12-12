@@ -1,0 +1,21 @@
+# Fake (agent-less) nodes for the control-plane-only demo. Node status may be set on create.
+# Capacity cpu=4 -> RT utilisation threshold 0.95*4 = 3.8 (RealTime plugin).
+apiVersion: v1
+kind: List
+items:
+- apiVersion: v1
+  kind: Node
+  metadata: {name: rt-a1, labels: {RealTimeCriticality: A, kubernetes.io/hostname: rt-a1}}
+  status: {capacity: {cpu: "4", memory: 8Gi, pods: "110"}, allocatable: {cpu: "4", memory: 8Gi, pods: "110"}}
+- apiVersion: v1
+  kind: Node
+  metadata: {name: rt-a2, labels: {RealTimeCriticality: A, kubernetes.io/hostname: rt-a2}}
+  status: {capacity: {cpu: "4", memory: 8Gi, pods: "110"}, allocatable: {cpu: "4", memory: 8Gi, pods: "110"}}
+- apiVersion: v1
+  kind: Node
+  metadata: {name: rt-c, labels: {RealTimeCriticality: C, kubernetes.io/hostname: rt-c}}
+  status: {capacity: {cpu: "4", memory: 8Gi, pods: "110"}, allocatable: {cpu: "4", memory: 8Gi, pods: "110"}}
+- apiVersion: v1
+  kind: Node
+  metadata: {name: plain, labels: {kubernetes.io/hostname: plain}}
+  status: {capacity: {cpu: "4", memory: 8Gi, pods: "110"}, allocatable: {cpu: "4", memory: 8Gi, pods: "110"}}
